@@ -3,43 +3,109 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>360° VR Tour</title>
+  <title>360° VR Tour — AREA 55 STUDIO</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="css/styles.css" />
 </head>
 <body>
-  <div class="viewer-shell">
+  <div class="viewer-shell" id="viewer-shell">
     <div id="pano-canvas-container"></div>
     <div id="hotspots-layer"></div>
 
-    <!-- Top Bar -->
-    <div class="viewer-topbar" id="viewer-topbar">
-      <div class="viewer-title-card">
-        <a href="index.html" class="btn btn-icon" title="Kembali ke Daftar Projek">←</a>
-        <div class="viewer-title-text">
-          <h2 id="project-name">Memuat Tur...</h2>
-          <p id="room-subtitle">-</p>
+    <!-- Loading Overlay -->
+    <div id="pano-loader" class="pano-loader active">
+      <div class="loader-card">
+        <div class="loader-hex">
+          <svg width="48" height="48" viewBox="0 0 48 48" fill="none">
+            <polygon points="24,3 42,13.5 42,34.5 24,45 6,34.5 6,13.5" stroke="#d4af37" stroke-width="1.6" fill="rgba(212,175,55,0.08)"/>
+            <text x="24" y="29" text-anchor="middle" fill="#f8fafc" font-size="14" font-weight="700" font-family="Plus Jakarta Sans, sans-serif">55</text>
+          </svg>
         </div>
-      </div>
-
-      <div class="viewer-controls">
-        <button id="btn-autorotate" class="btn btn-sm" title="Putar Otomatis">⟳ Auto</button>
-        <button id="btn-gyro" class="btn btn-sm" title="Sensor Gerak HP (Gyroscope)">📱 Gyro</button>
-        <button id="btn-vr" class="btn btn-sm" title="Mode VR Cardboard Split-Screen">🥽 Mode VR</button>
-        <button id="btn-share" class="btn btn-sm" title="Salin Link Projek">🔗 Share</button>
-        <button id="btn-fullscreen" class="btn btn-sm" title="Layar Penuh">⛶</button>
+        <div class="loader-brand">AREA 55 STUDIO</div>
+        <div id="loader-room-name" class="loader-room">Memuat Tur 360°...</div>
+        <div class="loader-bar-track">
+          <div id="loader-bar-fill" class="loader-bar-fill"></div>
+        </div>
+        <div id="loader-percent" class="loader-percent">0%</div>
       </div>
     </div>
 
+    <!-- Top Bar (Clean 3-Column Reference Layout) -->
+    <div class="viewer-topbar clean-topbar" id="viewer-topbar">
+      <!-- Left Brand Pill -->
+      <a href="index.html" class="brand-pill" title="Kembali ke Daftar Projek">
+        <span class="brand-hex">55</span>
+        <span class="brand-pill-text">
+          <strong>AREA 55</strong>
+          <small>STUDIO</small>
+        </span>
+      </a>
+
+      <!-- Center Title -->
+      <div class="center-title-block">
+        <h2 id="project-name">Memuat Tur...</h2>
+        <p id="room-subtitle">-</p>
+      </div>
+
+      <!-- Right Icon Pill -->
+      <div class="icon-pill">
+        <button id="btn-autorotate" class="pill-icon-btn" title="Putar Otomatis">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 12a9 9 0 1 1-2.64-6.36"/><polyline points="21 3 21 9 15 9"/>
+          </svg>
+        </button>
+        <button id="btn-gyro" class="pill-icon-btn" title="Sensor Gerak HP (Gyroscope)">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="7" y="2" width="10" height="20" rx="2"/><line x1="12" y1="18" x2="12.01" y2="18"/>
+          </svg>
+        </button>
+        <button id="btn-vr" class="pill-icon-btn" title="Mode VR Cardboard Split-Screen">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M2 8a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2h-4.5l-2-3a1.8 1.8 0 0 0-3 0l-2 3H4a2 2 0 0 1-2-2V8z"/>
+            <circle cx="8" cy="11" r="1.5"/><circle cx="16" cy="11" r="1.5"/>
+          </svg>
+        </button>
+        <button id="btn-share" class="pill-icon-btn" title="Salin Link Projek">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/>
+            <line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/>
+          </svg>
+        </button>
+        <button id="btn-fullscreen" class="pill-icon-btn" title="Layar Penuh">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="15 3 21 3 21 9"/><polyline points="9 21 3 21 3 15"/>
+            <line x1="21" y1="3" x2="14" y2="10"/><line x1="3" y1="21" x2="10" y2="14"/>
+          </svg>
+        </button>
+        <button id="btn-toggle-ui" class="pill-icon-btn" title="Sembunyikan / Tampilkan UI">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Floating Show-UI Button when UI is hidden -->
+    <button id="btn-restore-ui" class="restore-ui-btn" title="Tampilkan UI" style="display:none;">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+        <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/>
+      </svg>
+    </button>
+
     <!-- Floorplan Minimap Widget -->
-    <aside id="minimap-widget" class="minimap-widget">
+    <aside id="minimap-widget" class="minimap-widget clean-minimap">
       <div class="minimap-header">
-        <span>🗺️ Denah Lokasi</span>
+        <span style="display:inline-flex; align-items:center; gap:7px; letter-spacing:0.12em; font-size:0.72rem; color:#e2e8f0;">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#d4af37" stroke-width="2">
+            <circle cx="12" cy="12" r="10"/><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/>
+          </svg>
+          FLOOR PLAN
+        </span>
         <div class="minimap-header-actions">
-          <button id="btn-minimap-expand" class="btn btn-sm" style="padding:3px 8px;" title="Perbesar/Perkecil Denah">⤢</button>
-          <button id="btn-minimap-toggle" class="btn btn-sm" style="padding:3px 8px;" title="Tutup/Buka Denah">−</button>
+          <button id="btn-minimap-expand" class="minimap-icon-btn" title="Perbesar/Perkecil Denah">⤢</button>
+          <button id="btn-minimap-toggle" class="minimap-icon-btn" title="Tutup/Buka Denah">⌄</button>
         </div>
       </div>
       <div class="minimap-body">
@@ -50,8 +116,8 @@
             <svg id="radar-svg" viewBox="0 0 100 100">
               <defs>
                 <radialGradient id="radarGrad" cx="50%" cy="50%" r="50%">
-                  <stop offset="0%" stop-color="#f59e0b" stop-opacity="0.65"/>
-                  <stop offset="100%" stop-color="#f59e0b" stop-opacity="0"/>
+                  <stop offset="0%" stop-color="#eab308" stop-opacity="0.72"/>
+                  <stop offset="100%" stop-color="#eab308" stop-opacity="0"/>
                 </radialGradient>
               </defs>
               <path d="M50,50 L24,6 A48,48 0 0,1 76,6 Z" fill="url(#radarGrad)"/>
@@ -59,17 +125,12 @@
           </div>
           <div id="floorplan-pins"></div>
         </div>
-        <div class="minimap-legend">
-          <span class="legend-item"><span class="legend-dot" style="background:#f59e0b;"></span> Posisi Anda</span>
-          <span class="legend-item"><span class="legend-dot" style="background:#0284c7;"></span> Interior</span>
-          <span class="legend-item"><span class="legend-dot" style="background:#059669;"></span> Exterior</span>
-        </div>
       </div>
     </aside>
 
-    <!-- Bottom Room Strip -->
-    <div class="viewer-bottombar" id="viewer-bottombar">
-      <div id="room-strip" class="room-strip"></div>
+    <!-- Bottom Thumbnail Room Strip -->
+    <div class="viewer-bottombar clean-bottombar" id="viewer-bottombar">
+      <div id="room-strip" class="room-strip clean-room-strip"></div>
     </div>
 
     <!-- VR Split-Screen HUD -->

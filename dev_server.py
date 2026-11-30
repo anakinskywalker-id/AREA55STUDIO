@@ -155,7 +155,34 @@ class DevHandler(BaseHTTPRequestHandler):
             os.makedirs(os.path.dirname(out_path), exist_ok=True)
             with open(out_path, "w", encoding="utf-8") as f:
                 json.dump(data, f, indent=2, ensure_ascii=False)
-            self._send_json({"ok": True, "message": "Projek berhasil disimpan secara lokal!"})
+
+            refs = set()
+            for proj in data.get("projects", []):
+                for p in [proj.get("thumbnail"), proj.get("floorplan")]:
+                    if p:
+                        refs.add(p.lstrip("/"))
+                for fl in proj.get("floors", []):
+                    if fl.get("image"):
+                        refs.add(fl["image"].lstrip("/"))
+                for room in proj.get("rooms", []):
+                    if room.get("panorama"):
+                        refs.add(room["panorama"].lstrip("/"))
+
+            deleted = 0
+            uploads_dir = os.path.join(BASE_DIR, "assets", "uploads")
+            if os.path.isdir(uploads_dir):
+                for root, _, files in os.walk(uploads_dir, topdown=False):
+                    for fn in files:
+                        full = os.path.join(root, fn)
+                        rel = os.path.relpath(full, BASE_DIR).replace("\\", "/")
+                        if rel not in refs:
+                            os.remove(full)
+                            deleted += 1
+                    if not os.listdir(root):
+                        os.rmdir(root)
+
+            extra = f" ({deleted} file lama dihapus)" if deleted else ""
+            self._send_json({"ok": True, "message": f"Projek berhasil disimpan secara lokal!{extra}"})
             return
 
         if path == "/api/upload":

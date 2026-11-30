@@ -43,6 +43,21 @@ function getActiveRoom() {
   return proj.rooms[activeRoomIdx] || null;
 }
 
+function ensureProjectFloors(proj) {
+  if (!proj) return [];
+  if (!Array.isArray(proj.floors) || proj.floors.length === 0) {
+    proj.floors = [
+      {
+        id: 'lantai-1',
+        name: 'Lantai 1',
+        image: proj.floorplan || 'assets/demo/denah-anggrek.svg',
+      },
+    ];
+  }
+  proj.floorplan = proj.floors[0].image;
+  return proj.floors;
+}
+
 // ---------- Auth ----------
 async function checkAuth() {
   try {
@@ -186,8 +201,9 @@ function renderProjectForm() {
   document.getElementById('proj-price').value = proj.price || '';
   document.getElementById('proj-desc').value = proj.description || '';
   document.getElementById('proj-thumb-path').textContent = proj.thumbnail || 'Belum ada';
-  document.getElementById('proj-floorplan-path').textContent = proj.floorplan || 'Belum ada';
   document.getElementById('btn-preview-project').href = `viewer.html?p=${encodeURIComponent(proj.slug || proj.id)}`;
+
+  renderFloorsList();
 
   const defaultSelect = document.getElementById('proj-default-room');
   defaultSelect.innerHTML = (proj.rooms || [])
@@ -195,6 +211,73 @@ function renderProjectForm() {
       (r) => `<option value="${r.id}" ${r.id === proj.defaultRoomId ? 'selected' : ''}>${r.name}</option>`
     )
     .join('');
+}
+
+function renderFloorsList() {
+  const proj = getActiveProject();
+  const listEl = document.getElementById('admin-floors-list');
+  if (!proj || !listEl) return;
+  const floors = ensureProjectFloors(proj);
+
+  listEl.innerHTML = floors
+    .map(
+      (fl, idx) => `
+      <div class="room-list-row" style="flex-wrap:wrap; margin-bottom:0;">
+        <div style="display:flex; gap:8px; align-items:center; flex:1; min-width:200px;">
+          <input type="text" class="input floor-name-input" data-idx="${idx}" value="${fl.name}" placeholder="Nama Lantai" style="max-width:150px; padding:7px 10px;" />
+          <input type="file" accept="image/*,.svg" class="input floor-file-input" data-idx="${idx}" style="padding:6px 8px; font-size:0.8rem;" />
+        </div>
+        <div style="display:flex; align-items:center; gap:8px;">
+          <small style="color:var(--text-secondary); font-size:0.74rem;">${fl.image || 'Belum ada gambar'}</small>
+          ${
+            floors.length > 1
+              ? `<button type="button" class="btn btn-danger btn-sm btn-del-floor" data-idx="${idx}">Hapus</button>`
+              : ''
+          }
+        </div>
+      </div>`
+    )
+    .join('');
+
+  listEl.querySelectorAll('.floor-name-input').forEach((inp) => {
+    inp.addEventListener('input', (e) => {
+      const idx = Number(e.target.dataset.idx);
+      floors[idx].name = e.target.value;
+      renderRoomEditor();
+    });
+  });
+
+  listEl.querySelectorAll('.floor-file-input').forEach((inp) => {
+    inp.addEventListener('change', async (e) => {
+      const idx = Number(e.target.dataset.idx);
+      const file = e.target.files[0];
+      if (!file) return;
+      try {
+        showToast(`Mengupload denah ${floors[idx].name}...`);
+        const path = await uploadFile(file, proj.slug);
+        floors[idx].image = path;
+        if (idx === 0) proj.floorplan = path;
+        renderFloorsList();
+        renderEditorFloorplanPins();
+        showToast(`Denah ${floors[idx].name} berhasil diupload!`);
+      } catch (err) {
+        showToast('Upload gagal: ' + err.message);
+      }
+    });
+  });
+
+  listEl.querySelectorAll('.btn-del-floor').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const idx = Number(btn.dataset.idx);
+      const removed = floors.splice(idx, 1)[0];
+      (proj.rooms || []).forEach((r) => {
+        if (r.floorId === removed.id) r.floorId = floors[0].id;
+      });
+      proj.floorplan = floors[0].image;
+      renderFloorsList();
+      renderRoomEditor();
+    });
+  });
 }
 
 function renderRoomsList() {
@@ -255,10 +338,21 @@ function renderEditorFloorplanPins() {
   const imgEl = document.getElementById('editor-floorplan-img');
   if (!proj || !room) return;
 
-  imgEl.src = resolveAssetUrl(proj.floorplan || 'assets/demo/denah-anggrek.svg');
+  const floors = ensureProjectFloors(proj);
+  const currentFloorId =
+    room.floorId && floors.some((f) => f.id === room.floorId)
+      ? room.floorId
+      : floors[0].id;
+  room.floorId = currentFloorId;
+  const floorObj = floors.find((f) => f.id === currentFloorId) || floors[0];
+
+  imgEl.src = resolveAssetUrl(floorObj.image || 'assets/demo/denah-anggrek.svg');
   pinsEl.innerHTML = '';
 
   (proj.rooms || []).forEach((r) => {
+    const rFloorId =
+      r.floorId && floors.some((f) => f.id === r.floorId) ? r.floorId : floors[0].id;
+    if (rFloorId !== currentFloorId) return;
     if (typeof r.pinX !== 'number' || typeof r.pinY !== 'number') return;
     const pin = document.createElement('div');
     pin.className = `floorplan-pin ${r.category || 'interior'} ${r.id === room.id ? 'active' : ''}`;
@@ -321,6 +415,20 @@ async function renderRoomEditor() {
   document.getElementById('room-pano-path').textContent = room.panorama || 'Belum ada foto 360°';
   document.getElementById('room-north').value = room.northOffset || 0;
   document.getElementById('north-val').textContent = room.northOffset || 0;
+
+  const floors = ensureProjectFloors(proj);
+  const floorSelect = document.getElementById('room-floor');
+  const currentFloorId =
+    room.floorId && floors.some((f) => f.id === room.floorId)
+      ? room.floorId
+      : floors[0].id;
+  room.floorId = currentFloorId;
+  floorSelect.innerHTML = floors
+    .map(
+      (fl) =>
+        `<option value="${fl.id}" ${fl.id === currentFloorId ? 'selected' : ''}>${fl.name}</option>`
+    )
+    .join('');
 
   // Target room dropdown for hotspot placement
   const targetSelect = document.getElementById('hotspot-target-select');
@@ -461,27 +569,26 @@ function bindEvents() {
     }
   });
 
-  // Upload Floorplan
-  document.getElementById('upload-floorplan').addEventListener('change', async (e) => {
-    const file = e.target.files[0];
+  // Add Floor
+  document.getElementById('btn-add-floor').addEventListener('click', () => {
     const proj = getActiveProject();
-    if (!file || !proj) return;
-    try {
-      showToast('Mengupload denah...');
-      const path = await uploadFile(file, proj.slug);
-      proj.floorplan = path;
-      document.getElementById('proj-floorplan-path').textContent = path;
-      renderEditorFloorplanPins();
-      showToast('Denah berhasil diupload!');
-    } catch (err) {
-      showToast('Upload gagal: ' + err.message);
-    }
+    if (!proj) return;
+    const floors = ensureProjectFloors(proj);
+    const num = floors.length + 1;
+    floors.push({
+      id: `lantai-${num}-${Date.now().toString().slice(-3)}`,
+      name: `Lantai ${num}`,
+      image: floors[0].image || 'assets/demo/denah-anggrek.svg',
+    });
+    renderFloorsList();
+    renderRoomEditor();
   });
 
   // Add Room
   document.getElementById('btn-add-room').addEventListener('click', () => {
     const proj = getActiveProject();
     if (!proj) return;
+    const floors = ensureProjectFloors(proj);
     proj.rooms = proj.rooms || [];
     const idx = proj.rooms.length + 1;
     const roomId = `ruangan-${idx}-${Date.now().toString().slice(-4)}`;
@@ -489,6 +596,7 @@ function bindEvents() {
       id: roomId,
       name: `Ruangan ${idx}`,
       category: 'interior',
+      floorId: floors[0].id,
       panorama: 'assets/demo/living-room.png',
       pinX: 50,
       pinY: 50,
@@ -516,6 +624,13 @@ function bindEvents() {
     if (!room) return;
     room.category = e.target.value;
     renderRoomsList();
+    renderEditorFloorplanPins();
+  });
+
+  document.getElementById('room-floor').addEventListener('change', (e) => {
+    const room = getActiveRoom();
+    if (!room) return;
+    room.floorId = e.target.value;
     renderEditorFloorplanPins();
   });
 

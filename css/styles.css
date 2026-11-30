@@ -872,3 +872,329 @@ button, input, select, textarea {
     padding: 8px 10px;
   }
 }
+
+/* ---------- Clean Luxury Viewer Reference UI ---------- */
+.pano-loader {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  background: rgba(8, 12, 20, 0.88);
+  backdrop-filter: blur(18px);
+  display: grid;
+  place-items: center;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.28s ease;
+}
+
+.pano-loader.active {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.loader-card {
+  width: min(320px, 84vw);
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+}
+
+.loader-brand {
+  font-size: 0.72rem;
+  letter-spacing: 0.26em;
+  font-weight: 700;
+  color: #d4af37;
+}
+
+.loader-room {
+  font-size: 1.05rem;
+  font-weight: 600;
+  color: #f8fafc;
+}
+
+.loader-bar-track {
+  width: 100%;
+  height: 3px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.14);
+  overflow: hidden;
+  margin-top: 6px;
+}
+
+.loader-bar-fill {
+  width: 0%;
+  height: 100%;
+  background: linear-gradient(90deg, #b8860b, #f5d061);
+  transition: width 0.18s ease;
+}
+
+.loader-percent {
+  font-size: 0.76rem;
+  color: var(--text-secondary);
+  font-variant-numeric: tabular-nums;
+}
+
+.clean-topbar {
+  top: 18px;
+  left: 20px;
+  right: 20px;
+  align-items: center;
+}
+
+.brand-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 7px 16px 7px 9px;
+  border-radius: 999px;
+  background: rgba(14, 19, 30, 0.66);
+  backdrop-filter: blur(14px);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  transition: border-color 0.2s ease, background 0.2s ease;
+}
+
+.brand-pill:hover {
+  border-color: rgba(212, 175, 55, 0.55);
+  background: rgba(14, 19, 30, 0.85);
+}
+
+.brand-hex {
+  width: 30px;
+  height: 30px;
+  border-radius: 999px;
+  border: 1.5px solid #d4af37;
+  background: rgba(212, 175, 55, 0.12);
+  color: #f8fafc;
+  display: grid;
+  place-items: center;
+  font-size: 0.72rem;
+  font-weight: 800;
+}
+
+.brand-pill-text {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.05;
+}
+
+.brand-pill-text strong {
+  font-size: 0.72rem;
+  letter-spacing: 0.14em;
+  color: #f8fafc;
+}
+
+.brand-pill-text small {
+  font-size: 0.6rem;
+  letter-spacing: 0.22em;
+  color: #cbd5e1;
+}
+
+.center-title-block {
+  text-align: center;
+  pointer-events: none;
+  text-shadow: 0 2px 14px rgba(0, 0, 0, 0.65);
+}
+
+.center-title-block h2 {
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-size: clamp(1.25rem, 2.2vw, 1.75rem);
+  font-weight: 600;
+  color: #ffffff;
+  letter-spacing: 0.01em;
+}
+
+.center-title-block p {
+  font-size: 0.68rem;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: rgba(241, 245, 249, 0.85);
+  margin-top: 2px;
+}
+
+.icon-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 5px 8px;
+  border-radius: 999px;
+  background: rgba(14, 19, 30, 0.66);
+  backdrop-filter: blur(14px);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.pill-icon-btn {
+  width: 34px;
+  height: 34px;
+  border-radius: 999px;
+  border: none;
+  background: transparent;
+  color: #cbd5e1;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  transition: all 0.16s ease;
+}
+
+.pill-icon-btn:hover {
+  background: rgba(255, 255, 255, 0.1);
+  color: #ffffff;
+}
+
+.pill-icon-btn.active {
+  background: rgba(212, 175, 55, 0.22);
+  color: #f5d061;
+  box-shadow: inset 0 0 0 1px rgba(212, 175, 55, 0.55);
+}
+
+.restore-ui-btn {
+  position: fixed;
+  top: 18px;
+  right: 20px;
+  z-index: 35;
+  width: 40px;
+  height: 40px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  background: rgba(14, 19, 30, 0.72);
+  backdrop-filter: blur(12px);
+  color: #f8fafc;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+}
+
+.clean-minimap {
+  right: 20px;
+  bottom: 102px;
+  width: min(285px, 42vw);
+  background: rgba(14, 19, 30, 0.72);
+  backdrop-filter: blur(16px);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 16px;
+}
+
+.clean-minimap .minimap-header {
+  padding: 10px 14px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.minimap-icon-btn {
+  width: 24px;
+  height: 24px;
+  border-radius: 6px;
+  border: none;
+  background: rgba(255, 255, 255, 0.06);
+  color: #cbd5e1;
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+  font-size: 0.78rem;
+}
+
+.minimap-icon-btn:hover {
+  background: rgba(255, 255, 255, 0.15);
+  color: #fff;
+}
+
+.clean-minimap .floorplan-pin {
+  width: 14px;
+  height: 14px;
+  background: rgba(15, 23, 42, 0.85);
+  border: 2px solid #ffffff;
+}
+
+.clean-minimap .floorplan-pin.active {
+  width: 16px;
+  height: 16px;
+  background: #eab308;
+  border: 2px solid #fef08a;
+  box-shadow: 0 0 0 5px rgba(234, 179, 8, 0.28);
+}
+
+.clean-bottombar {
+  left: 20px;
+  right: 20px;
+  bottom: 16px;
+  justify-content: center;
+}
+
+.clean-room-strip {
+  width: 100%;
+  padding: 8px 10px;
+  gap: 10px;
+  background: rgba(14, 19, 30, 0.68);
+  backdrop-filter: blur(16px);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 16px;
+}
+
+.room-thumb-card {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 6px 12px 6px 6px;
+  border-radius: 11px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  background: rgba(255, 255, 255, 0.04);
+  color: #e2e8f0;
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: all 0.18s ease;
+  text-align: left;
+}
+
+.room-thumb-card:hover {
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.room-thumb-card.active {
+  border-color: #d4af37;
+  background: rgba(212, 175, 55, 0.12);
+  color: #ffffff;
+}
+
+.room-thumb-img {
+  width: 56px;
+  height: 36px;
+  border-radius: 7px;
+  object-fit: cover;
+  background: #0f172a;
+  flex-shrink: 0;
+}
+
+.room-thumb-meta {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.2;
+}
+
+.room-thumb-num {
+  font-size: 0.64rem;
+  letter-spacing: 0.08em;
+  color: #94a3b8;
+  font-weight: 700;
+}
+
+.room-thumb-name {
+  font-size: 0.82rem;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+@media (max-width: 760px) {
+  .clean-topbar {
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .center-title-block {
+    order: 3;
+    width: 100%;
+    margin-top: 2px;
+  }
+  .clean-minimap {
+    bottom: 96px;
+    width: min(215px, 52vw);
+  }
+}

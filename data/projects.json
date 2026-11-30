@@ -39,17 +39,17 @@
           "category": "interior",
           "description": "Ruang tamu luas dengan jendela besar menghadap taman depan.",
           "panorama": "assets/uploads/projek-1796006739517/1796007131276-ALBA_MOI-360_View-Livingroom_02-TV-REV.png",
-          "pinX": 67,
-          "pinY": 52.4,
+          "pinX": 45.2,
+          "pinY": 51.2,
           "initialYaw": 0,
-          "northOffset": 0,
+          "northOffset": -36,
           "hotspots": [
             {
-              "id": "hs-living-ext",
-              "yaw": 180,
-              "pitch": -6,
+              "id": "hs-1796007838115",
+              "yaw": -82.2,
+              "pitch": 4.3,
               "targetRoomId": "exterior-fasad",
-              "label": "Keluar ke Taman & Fasad"
+              "label": "Ke Taman & Fasad Depan"
             }
           ]
         },

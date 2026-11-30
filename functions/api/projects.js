@@ -1,5 +1,26 @@
 import { jsonResponse, verifySession } from '../_lib/auth.js';
-import { commitFileToGitHub } from '../_lib/github.js';
+import { commitFileToGitHub, deleteUnusedUploadsFromGitHub } from '../_lib/github.js';
+
+function collectReferencedPaths(data) {
+  const refs = new Set();
+  const add = (p) => {
+    if (!p || typeof p !== 'string') return;
+    const clean = p.trim().replace(/^\/+/, '');
+    if (clean) refs.add(clean);
+  };
+
+  for (const proj of data.projects || []) {
+    add(proj.thumbnail);
+    add(proj.floorplan);
+    for (const fl of proj.floors || []) {
+      add(fl.image);
+    }
+    for (const room of proj.rooms || []) {
+      add(room.panorama);
+    }
+  }
+  return refs;
+}
 
 export async function onRequestPost({ request, env }) {
   const authenticated = await verifySession(request, env);
@@ -27,9 +48,15 @@ export async function onRequestPost({ request, env }) {
       base64Content,
       'Update projects.json via Admin Panel VR'
     );
+
+    const refs = collectReferencedPaths(data);
+    const deletedCount = await deleteUnusedUploadsFromGitHub(env, refs);
+
+    const extra = deletedCount > 0 ? ` (${deletedCount} file lama tidak terpakai dihapus)` : '';
     return jsonResponse({
       ok: true,
-      message: 'Berhasil disimpan ke GitHub! Cloudflare akan otomatis rebuild.',
+      deletedCount,
+      message: `Berhasil disimpan ke GitHub!${extra}`,
     });
   } catch (err) {
     return jsonResponse({ error: err.message }, 500);

@@ -72,26 +72,6 @@
               "label": "Kembali ke Ruang Tamu"
             }
           ]
-        },
-        {
-          "id": "kitchen",
-          "name": "Dapur & Ruang Makan",
-          "category": "interior",
-          "description": "Konsep open-plan menyatukan area dapur modern dan ruang makan keluarga.",
-          "panorama": "assets/demo/kitchen.png",
-          "pinX": 67.5,
-          "pinY": 52,
-          "initialYaw": -30,
-          "northOffset": 0,
-          "hotspots": [
-            {
-              "id": "hs-kitchen-living",
-              "yaw": -90,
-              "pitch": -5,
-              "targetRoomId": "living-room",
-              "label": "Ke Ruang Tamu"
-            }
-          ]
         }
       ]
     }

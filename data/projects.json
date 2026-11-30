@@ -112,7 +112,29 @@
           "pinY": 92.5,
           "initialYaw": 0,
           "northOffset": 0,
-          "hotspots": []
+          "hotspots": [
+            {
+              "id": "hs-1796024454448",
+              "yaw": -90.2,
+              "pitch": -0.4,
+              "targetRoomId": "ruangan-2-9413",
+              "label": "Ke LIVINGROOM"
+            },
+            {
+              "id": "hs-1796024462655",
+              "yaw": -81.4,
+              "pitch": 26.3,
+              "targetRoomId": "ruangan-2-9413",
+              "label": "Ke LIVINGROOM"
+            },
+            {
+              "id": "hs-1796024473055",
+              "yaw": -101.2,
+              "pitch": 38.3,
+              "targetRoomId": "ruangan-3-3644",
+              "label": "Ke BEDROOM"
+            }
+          ]
         },
         {
           "id": "ruangan-2-9413",

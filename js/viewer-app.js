@@ -4,6 +4,7 @@ const projectNameEl = document.getElementById('project-name');
 const roomSubtitleEl = document.getElementById('room-subtitle');
 const floorplanImg = document.getElementById('floorplan-img');
 const floorplanPinsEl = document.getElementById('floorplan-pins');
+const minimapFloorTabsEl = document.getElementById('minimap-floor-tabs');
 const radarConeEl = document.getElementById('radar-cone');
 const radarSvgEl = document.getElementById('radar-svg');
 const roomStripEl = document.getElementById('room-strip');
@@ -13,6 +14,7 @@ const toastEl = document.getElementById('toast');
 
 let currentProject = null;
 let currentRoom = null;
+let activeFloorId = null;
 let viewer = null;
 
 function showToast(msg) {
@@ -37,12 +39,67 @@ function resolveAssetUrl(path) {
   return path.replace(/^\/+/, '');
 }
 
+function getProjectFloors(proj) {
+  if (!proj) return [];
+  if (Array.isArray(proj.floors) && proj.floors.length > 0) {
+    return proj.floors;
+  }
+  if (proj.floorplan) {
+    return [{ id: 'lantai-1', name: 'Lantai 1', image: proj.floorplan }];
+  }
+  return [];
+}
+
+function getRoomFloorId(room, floors) {
+  if (room && room.floorId && floors.some((f) => f.id === room.floorId)) {
+    return room.floorId;
+  }
+  return floors[0] ? floors[0].id : null;
+}
+
+function renderFloorTabs() {
+  const floors = getProjectFloors(currentProject);
+  if (floors.length <= 1) {
+    minimapFloorTabsEl.style.display = 'none';
+    minimapFloorTabsEl.innerHTML = '';
+    return;
+  }
+  minimapFloorTabsEl.style.display = 'flex';
+  minimapFloorTabsEl.innerHTML = '';
+  floors.forEach((fl) => {
+    const btn = document.createElement('button');
+    btn.className = `floor-tab ${fl.id === activeFloorId ? 'active' : ''}`;
+    btn.textContent = fl.name;
+    btn.addEventListener('click', () => {
+      activeFloorId = fl.id;
+      renderFloorTabs();
+      renderFloorplanPins();
+    });
+    minimapFloorTabsEl.appendChild(btn);
+  });
+}
+
 function renderFloorplanPins() {
   if (!currentProject) return;
+  const floors = getProjectFloors(currentProject);
+  if (!floors.length) {
+    minimapWidget.style.display = 'none';
+    return;
+  }
+  minimapWidget.style.display = 'block';
+
+  const activeFloor = floors.find((f) => f.id === activeFloorId) || floors[0];
+  activeFloorId = activeFloor.id;
+  if (activeFloor.image) {
+    floorplanImg.src = resolveAssetUrl(activeFloor.image);
+  }
+
   const rooms = currentProject.rooms || [];
   floorplanPinsEl.innerHTML = '';
 
   rooms.forEach((room) => {
+    const roomFloorId = getRoomFloorId(room, floors);
+    if (roomFloorId !== activeFloorId) return;
     if (typeof room.pinX !== 'number' || typeof room.pinY !== 'number') return;
     const pin = document.createElement('button');
     const isActive = currentRoom && currentRoom.id === room.id;
@@ -55,7 +112,13 @@ function renderFloorplanPins() {
     floorplanPinsEl.appendChild(pin);
   });
 
-  if (currentRoom && typeof currentRoom.pinX === 'number' && typeof currentRoom.pinY === 'number') {
+  const currentFloorId = getRoomFloorId(currentRoom, floors);
+  if (
+    currentRoom &&
+    currentFloorId === activeFloorId &&
+    typeof currentRoom.pinX === 'number' &&
+    typeof currentRoom.pinY === 'number'
+  ) {
     radarConeEl.style.display = 'block';
     radarConeEl.style.left = `${currentRoom.pinX}%`;
     radarConeEl.style.top = `${currentRoom.pinY}%`;
@@ -88,10 +151,17 @@ async function selectRoom(roomId) {
   if (!room) return;
   currentRoom = room;
 
+  const floors = getProjectFloors(currentProject);
+  const roomFloorId = getRoomFloorId(room, floors);
+  activeFloorId = roomFloorId;
+  const floorObj = floors.find((f) => f.id === roomFloorId);
+
   const catLabel = room.category === 'exterior' ? 'Exterior' : 'Interior';
-  roomSubtitleEl.textContent = `${catLabel} • ${room.name}`;
+  const floorLabel = floors.length > 1 && floorObj ? ` • ${floorObj.name}` : '';
+  roomSubtitleEl.textContent = `${catLabel}${floorLabel} • ${room.name}`;
   document.title = `${room.name} — ${currentProject.name}`;
 
+  renderFloorTabs();
   renderFloorplanPins();
   renderRoomStrip();
 
@@ -209,10 +279,11 @@ async function init() {
     }
 
     projectNameEl.textContent = currentProject.name;
-    if (currentProject.floorplan) {
-      floorplanImg.src = resolveAssetUrl(currentProject.floorplan);
-    } else {
+    const floors = getProjectFloors(currentProject);
+    if (!floors.length) {
       minimapWidget.style.display = 'none';
+    } else {
+      activeFloorId = floors[0].id;
     }
 
     const startRoomId =

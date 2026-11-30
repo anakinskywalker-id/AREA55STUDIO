@@ -31,7 +31,8 @@
               "targetRoomId": "living-room",
               "label": "Masuk ke Ruang Tamu"
             }
-          ]
+          ],
+          "floorId": "lantai-1"
         },
         {
           "id": "living-room",
@@ -51,7 +52,8 @@
               "targetRoomId": "exterior-fasad",
               "label": "Ke Taman & Fasad Depan"
             }
-          ]
+          ],
+          "floorId": "lantai-1"
         },
         {
           "id": "bedroom",

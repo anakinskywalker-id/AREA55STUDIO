@@ -1,0 +1,10 @@
+worker.js
+wrangler.jsonc
+functions
+dev_server.py
+generate_demo_assets.py
+start-local.bat
+README.md
+__pycache__
+.git
+.gitignore

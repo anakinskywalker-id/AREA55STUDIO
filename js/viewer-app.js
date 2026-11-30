@@ -11,11 +11,35 @@ const roomStripEl = document.getElementById('room-strip');
 const minimapWidget = document.getElementById('minimap-widget');
 const vrHud = document.getElementById('vr-overlay-hud');
 const toastEl = document.getElementById('toast');
+const panoLoaderEl = document.getElementById('pano-loader');
+const loaderRoomEl = document.getElementById('loader-room-name');
+const loaderBarEl = document.getElementById('loader-bar-fill');
+const loaderPctEl = document.getElementById('loader-percent');
 
 let currentProject = null;
 let currentRoom = null;
 let activeFloorId = null;
 let viewer = null;
+let uiHidden = false;
+
+function setLoader(visible, roomLabel = '', pct = 0) {
+  if (!panoLoaderEl) return;
+  if (visible) {
+    if (roomLabel) loaderRoomEl.textContent = roomLabel;
+    if (pct === null) {
+      loaderBarEl.style.width = '65%';
+      loaderPctEl.textContent = 'Memuat gambar 360°...';
+    } else {
+      loaderBarEl.style.width = `${pct}%`;
+      loaderPctEl.textContent = `${pct}%`;
+    }
+    panoLoaderEl.classList.add('active');
+  } else {
+    loaderBarEl.style.width = '100%';
+    loaderPctEl.textContent = '100%';
+    setTimeout(() => panoLoaderEl.classList.remove('active'), 180);
+  }
+}
 
 function showToast(msg) {
   toastEl.textContent = msg;
@@ -132,13 +156,17 @@ function renderRoomStrip() {
   const rooms = currentProject.rooms || [];
   roomStripEl.innerHTML = '';
 
-  rooms.forEach((room) => {
+  rooms.forEach((room, idx) => {
     const btn = document.createElement('button');
     const isActive = currentRoom && currentRoom.id === room.id;
-    btn.className = `room-chip ${isActive ? 'active' : ''}`;
+    const numStr = String(idx + 1).padStart(2, '0');
+    btn.className = `room-thumb-card ${isActive ? 'active' : ''}`;
     btn.innerHTML = `
-      <span class="cat-dot ${room.category || 'interior'}"></span>
-      <span>${room.name}</span>
+      <img class="room-thumb-img" src="${resolveAssetUrl(room.panorama)}" alt="${room.name}" loading="lazy" />
+      <div class="room-thumb-meta">
+        <span class="room-thumb-num">${numStr}</span>
+        <span class="room-thumb-name">${room.name}</span>
+      </div>
     `;
     btn.addEventListener('click', () => selectRoom(room.id));
     roomStripEl.appendChild(btn);
@@ -156,23 +184,27 @@ async function selectRoom(roomId) {
   activeFloorId = roomFloorId;
   const floorObj = floors.find((f) => f.id === roomFloorId);
 
-  const catLabel = room.category === 'exterior' ? 'Exterior' : 'Interior';
-  const floorLabel = floors.length > 1 && floorObj ? ` • ${floorObj.name}` : '';
-  roomSubtitleEl.textContent = `${catLabel}${floorLabel} • ${room.name}`;
+  const locPart = currentProject.location ? `${currentProject.location} • ` : '';
+  const floorLabel = floors.length > 1 && floorObj ? `${floorObj.name} • ` : '';
+  roomSubtitleEl.textContent = `${locPart}${floorLabel}${room.name}`;
   document.title = `${room.name} — ${currentProject.name}`;
 
   renderFloorTabs();
   renderFloorplanPins();
   renderRoomStrip();
 
+  setLoader(true, `Memuat ${room.name}...`, 0);
   try {
     await viewer.loadPanorama(
       resolveAssetUrl(room.panorama),
       room.initialYaw || 0,
-      room.hotspots || []
+      room.hotspots || [],
+      (pct) => setLoader(true, `Memuat ${room.name}...`, pct)
     );
   } catch (err) {
     showToast('Gagal memuat foto 360° ruangan ini.');
+  } finally {
+    setLoader(false);
   }
 }
 
@@ -185,6 +217,19 @@ function bindControls() {
   const btnFullscreen = document.getElementById('btn-fullscreen');
   const btnExpand = document.getElementById('btn-minimap-expand');
   const btnToggle = document.getElementById('btn-minimap-toggle');
+  const btnToggleUi = document.getElementById('btn-toggle-ui');
+  const btnRestoreUi = document.getElementById('btn-restore-ui');
+
+  const setUiHidden = (hide) => {
+    uiHidden = hide;
+    document.getElementById('viewer-topbar').style.display = hide ? 'none' : 'flex';
+    document.getElementById('viewer-bottombar').style.display = hide ? 'none' : 'flex';
+    minimapWidget.style.display = hide ? 'none' : 'block';
+    btnRestoreUi.style.display = hide ? 'grid' : 'none';
+  };
+
+  btnToggleUi.addEventListener('click', () => setUiHidden(true));
+  btnRestoreUi.addEventListener('click', () => setUiHidden(false));
 
   btnAuto.addEventListener('click', () => {
     const next = !viewer.autoRotate;
@@ -240,7 +285,7 @@ function bindControls() {
 
   btnToggle.addEventListener('click', () => {
     const collapsed = minimapWidget.classList.toggle('collapsed');
-    btnToggle.textContent = collapsed ? '+' : '−';
+    btnToggle.textContent = collapsed ? '⌃' : '⌄';
   });
 }
 

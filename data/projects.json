@@ -121,16 +121,16 @@
               "label": "Ke LIVINGROOM"
             },
             {
-              "id": "hs-1796024462655",
-              "yaw": -81.4,
-              "pitch": 26.3,
-              "targetRoomId": "ruangan-2-9413",
-              "label": "Ke LIVINGROOM"
+              "id": "hs-1796024610957",
+              "yaw": -99.6,
+              "pitch": 36.9,
+              "targetRoomId": "ruangan-4-6780",
+              "label": "Ke ROOFTOP"
             },
             {
-              "id": "hs-1796024473055",
-              "yaw": -101.2,
-              "pitch": 38.3,
+              "id": "hs-1796024633077",
+              "yaw": -83,
+              "pitch": 23.2,
               "targetRoomId": "ruangan-3-3644",
               "label": "Ke BEDROOM"
             }

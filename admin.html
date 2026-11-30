@@ -102,15 +102,17 @@
               <label>Deskripsi Singkat</label>
               <textarea id="proj-desc" rows="2" class="input"></textarea>
             </div>
-            <div class="form-group">
+            <div class="form-group full">
               <label>Upload Thumbnail Projek</label>
               <input id="upload-thumbnail" type="file" accept="image/*" class="input" />
               <small id="proj-thumb-path" style="color:var(--text-secondary); font-size:0.75rem;"></small>
             </div>
-            <div class="form-group">
-              <label>Upload Gambar Denah Rumah (Floorplan)</label>
-              <input id="upload-floorplan" type="file" accept="image/*,.svg" class="input" />
-              <small id="proj-floorplan-path" style="color:var(--text-secondary); font-size:0.75rem;"></small>
+            <div class="form-group full" style="border-top:1px solid var(--border-subtle); padding-top:12px; margin-top:4px;">
+              <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:6px;">
+                <label style="font-size:0.85rem; color:var(--text-primary);">Denah Rumah (Multi-Lantai)</label>
+                <button id="btn-add-floor" type="button" class="btn btn-sm">+ Tambah Lantai</button>
+              </div>
+              <div id="admin-floors-list" style="display:flex; flex-direction:column; gap:8px;"></div>
             </div>
           </div>
         </section>
@@ -136,6 +138,10 @@
                   <option value="interior">Interior</option>
                   <option value="exterior">Exterior</option>
                 </select>
+              </div>
+              <div class="form-group">
+                <label>Lokasi Lantai</label>
+                <select id="room-floor" class="input"></select>
               </div>
               <div class="form-group">
                 <label>Upload Foto 360° (Equirectangular JPG/PNG)</label>

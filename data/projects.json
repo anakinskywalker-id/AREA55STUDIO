@@ -2,14 +2,14 @@
   "projects": [
     {
       "id": "cluster-anggrek",
-      "slug": "projek-1796006739517",
+      "slug": "cluster-alba",
       "name": "CLUSTER ALBA",
       "subtitle": "",
       "location": "",
-      "price": "Mulai Rp 1,45 Miliar",
-      "description": "Hunian modern 2 lantai dengan pencahayaan alami maksimal, taman depan asri, dan tata ruang terbuka yang lega untuk keluarga muda.",
-      "thumbnail": "assets/uploads/cluster-anggrek/1796006792235-download.png",
-      "floorplan": "assets/uploads/cluster-anggrek/1796006802929-Gemini_Generated_Image_7kffxr7kffxr7kff.png",
+      "price": "xxx",
+      "description": "",
+      "thumbnail": "assets/uploads/cluster-alba/1796018695794-download.png",
+      "floorplan": "assets/uploads/cluster-alba/1796018731661-Gemini_Generated_Image_7kffxr7kffxr7kff.png",
       "defaultRoomId": "exterior-fasad",
       "updatedAt": "2026-11-27T08:00:00Z",
       "rooms": [
@@ -71,7 +71,20 @@
               "targetRoomId": "living-room",
               "label": "Kembali ke Ruang Tamu"
             }
-          ]
+          ],
+          "floorId": "lantai-1"
+        }
+      ],
+      "floors": [
+        {
+          "id": "lantai-1",
+          "name": "Lantai 1",
+          "image": "assets/uploads/cluster-alba/1796018731661-Gemini_Generated_Image_7kffxr7kffxr7kff.png"
+        },
+        {
+          "id": "lantai-2-912",
+          "name": "Lantai 2",
+          "image": "assets/uploads/cluster-alba/1796018715736-Gemini_Generated_Image_o3pueko3pueko3pu.png"
         }
       ]
     }

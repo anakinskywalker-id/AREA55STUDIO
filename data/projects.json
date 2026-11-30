@@ -59,8 +59,8 @@
           "category": "interior",
           "description": "Kamar tidur utama yang tenang dengan pencahayaan hangat dan akses langsung ke area tengah.",
           "panorama": "assets/uploads/projek-1796006739517/1796006885256-ALBA_MOI_-_Interior_Bedroom_TV_0n.jpg",
-          "pinX": 27.5,
-          "pinY": 21.5,
+          "pinX": 69,
+          "pinY": 54.5,
           "initialYaw": 15,
           "northOffset": 0,
           "hotspots": [
@@ -72,7 +72,7 @@
               "label": "Kembali ke Ruang Tamu"
             }
           ],
-          "floorId": "lantai-1"
+          "floorId": "lantai-2-912"
         }
       ],
       "floors": [

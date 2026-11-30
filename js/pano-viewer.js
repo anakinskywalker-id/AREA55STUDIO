@@ -146,23 +146,59 @@ export class PanoViewer {
     this.renderer.setSize(width, height);
   }
 
-  loadPanorama(imageUrl, initialYaw = 0, hotspots = []) {
+  async loadPanorama(imageUrl, initialYaw = 0, hotspots = [], onProgress = null) {
     this.lon = initialYaw;
     this.lat = 0;
     this.setHotspots(hotspots);
 
+    let textureSrc = imageUrl;
+    let objectUrl = null;
+
+    try {
+      const response = await fetch(imageUrl);
+      if (response.ok && response.body) {
+        const total = Number(response.headers.get('content-length') || 0);
+        const reader = response.body.getReader();
+        const chunks = [];
+        let loaded = 0;
+
+        while (true) {
+          const { done, value } = await reader.read();
+          if (done) break;
+          chunks.push(value);
+          loaded += value.length;
+          if (typeof onProgress === 'function') {
+            onProgress(total > 0 ? Math.min(99, Math.round((loaded / total) * 100)) : null);
+          }
+        }
+
+        const blob = new Blob(chunks, {
+          type: response.headers.get('content-type') || 'image/jpeg',
+        });
+        objectUrl = URL.createObjectURL(blob);
+        textureSrc = objectUrl;
+      }
+    } catch {
+      // Fallback to direct TextureLoader if fetch streaming fails
+    }
+
     return new Promise((resolve, reject) => {
       this.textureLoader.load(
-        imageUrl,
+        textureSrc,
         (texture) => {
           texture.colorSpace = THREE.SRGBColorSpace;
           if (this.material.map) this.material.map.dispose();
           this.material.map = texture;
           this.material.needsUpdate = true;
+          if (objectUrl) URL.revokeObjectURL(objectUrl);
+          if (typeof onProgress === 'function') onProgress(100);
           resolve();
         },
         undefined,
-        (err) => reject(err)
+        (err) => {
+          if (objectUrl) URL.revokeObjectURL(objectUrl);
+          reject(err);
+        }
       );
     });
   }

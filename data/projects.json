@@ -89,6 +89,49 @@
           "image": "assets/uploads/cluster-alba/1796018715736-Gemini_Generated_Image_o3pueko3pueko3pu.png"
         }
       ]
+    },
+    {
+      "id": "projek-rumah-2",
+      "slug": "caldera-cozy",
+      "name": "CALDERA",
+      "subtitle": "Type Hook",
+      "location": "Batu City",
+      "price": "0822 3331 4447",
+      "description": "Hunia Villa Asri dan Elegan",
+      "thumbnail": "assets/uploads/caldera-cozy/1796023309315-Screenshot_2026-11-30_142000.jpg",
+      "floorplan": "assets/uploads/caldera-cozy/1796023698914-Gemini_Generated_Image_36hx1l36hx1l36hx.png",
+      "defaultRoomId": "ruangan-1-5696",
+      "rooms": [
+        {
+          "id": "ruangan-1-5696",
+          "name": "FACADE",
+          "category": "exterior",
+          "floorId": "lantai-1",
+          "panorama": "assets/uploads/caldera-cozy/1796023769012-CALDERA_COZY_-_Fasad_REV_01.jpg",
+          "pinX": 50,
+          "pinY": 50,
+          "initialYaw": 0,
+          "northOffset": 0,
+          "hotspots": []
+        }
+      ],
+      "floors": [
+        {
+          "id": "lantai-1",
+          "name": "Lantai 1",
+          "image": "assets/uploads/caldera-cozy/1796023698914-Gemini_Generated_Image_36hx1l36hx1l36hx.png"
+        },
+        {
+          "id": "lantai-2-152",
+          "name": "Lantai 2",
+          "image": "assets/uploads/caldera-cozy/1796023710747-Gemini_Generated_Image_vckti3vckti3vckt__1_.png"
+        },
+        {
+          "id": "lantai-3-304",
+          "name": "Lantai 3",
+          "image": "assets/uploads/caldera-cozy/1796023721733-Gemini_Generated_Image_6hc1jm6hc1jm6hc1.png"
+        }
+      ]
     }
   ]
 }

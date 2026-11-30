@@ -19,8 +19,8 @@
           "category": "exterior",
           "description": "Area fasad depan dengan carport 2 mobil dan taman tropis.",
           "panorama": "assets/uploads/projek-1796006739517/1796006840827-ALBA_MOI_-_Exterior_View_.jpg",
-          "pinX": 27.5,
-          "pinY": 81.5,
+          "pinX": 59.8,
+          "pinY": 92,
           "initialYaw": 0,
           "northOffset": 0,
           "hotspots": [
@@ -38,9 +38,9 @@
           "name": "Ruang Tamu",
           "category": "interior",
           "description": "Ruang tamu luas dengan jendela besar menghadap taman depan.",
-          "panorama": "assets/demo/living-room.png",
-          "pinX": 27.5,
-          "pinY": 52,
+          "panorama": "assets/uploads/projek-1796006739517/1796007131276-ALBA_MOI-360_View-Livingroom_02-TV-REV.png",
+          "pinX": 67,
+          "pinY": 52.4,
           "initialYaw": 0,
           "northOffset": 0,
           "hotspots": [
@@ -50,20 +50,6 @@
               "pitch": -6,
               "targetRoomId": "exterior-fasad",
               "label": "Keluar ke Taman & Fasad"
-            },
-            {
-              "id": "hs-living-bed",
-              "yaw": -45,
-              "pitch": -4,
-              "targetRoomId": "bedroom",
-              "label": "Ke Master Bedroom"
-            },
-            {
-              "id": "hs-living-kitchen",
-              "yaw": 90,
-              "pitch": -4,
-              "targetRoomId": "kitchen",
-              "label": "Ke Dapur & Ruang Makan"
             }
           ]
         },

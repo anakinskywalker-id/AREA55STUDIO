@@ -421,7 +421,9 @@ button, input, select, textarea {
 }
 
 .minimap-widget.expanded {
-  width: min(520px, 88vw);
+  width: auto;
+  max-width: min(560px, 90vw);
+  max-height: calc(100vh - 130px);
 }
 
 .minimap-widget.collapsed .minimap-body {
@@ -482,7 +484,9 @@ button, input, select, textarea {
 
 .floorplan-stage {
   position: relative;
-  width: 100%;
+  width: fit-content;
+  max-width: 100%;
+  margin: 0 auto;
   border-radius: 10px;
   overflow: hidden;
   background: #f8fafc;
@@ -490,10 +494,17 @@ button, input, select, textarea {
 
 .floorplan-stage img {
   display: block;
-  width: 100%;
+  width: auto;
   height: auto;
+  max-width: 100%;
+  max-height: 220px;
   user-select: none;
   pointer-events: none;
+}
+
+.minimap-widget.expanded .floorplan-stage img {
+  max-width: min(520px, 84vw);
+  max-height: calc(100vh - 230px);
 }
 
 .floorplan-pin {
